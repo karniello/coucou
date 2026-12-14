@@ -908,6 +908,9 @@ const INTEGRATIONS: IntegrationDef[] = [
   { id: "integration_yandex_music", name: N_("Yandex Music"), color: "#FFEE00", fields: [] },
   // Treino Trinca: the fork's own pill, nothing to enter.
   { id: "integration_trinca", name: "Treino Trinca", color: "#4ADE80", fields: [] },
+  // Nothing to enter: the CPU, RAM and disk are read from this machine
+  // (src-tauri/src/pc_status.rs).
+  { id: "integration_status", name: "Status do PC", color: "#22D3EE", fields: [] },
 ];
 
 const MAX_ACTIVE = MAX_DECLARED;

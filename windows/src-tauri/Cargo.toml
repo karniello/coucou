@@ -71,6 +71,8 @@ windows = { version = "0.61", features = [
   "Media_Control",
   "Storage_Streams",
   "Win32_Foundation",
+  # The Status do PC pill: the system drive's free space.
+  "Win32_Storage_FileSystem",
   # The Spotify pill's volume: Spotify's session in the Windows mixer.
   "Win32_Media_Audio",
   "Win32_System_Com",

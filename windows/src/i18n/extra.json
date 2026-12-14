@@ -301,6 +301,21 @@
       "ko": "API 응답이 이상해요: {error}",
       "ja": "API の応答が不正です：{error}"
     },
+    "CPU": {
+      "zh-Hans": "CPU",
+      "hi": "सीपीयू",
+      "es": "CPU",
+      "ar": "المعالج",
+      "fr": "Processeur",
+      "bn": "সিপিইউ",
+      "pt-BR": "CPU",
+      "ru": "Процессор",
+      "id": "CPU",
+      "de": "CPU",
+      "tr": "İşlemci",
+      "ko": "CPU",
+      "ja": "CPU"
+    },
     "Can't read {path}: {error}": {
       "zh-Hans": "无法读取 {path}：{error}",
       "hi": "{path} पढ़ा नहीं जा सकता: {error}",
@@ -825,6 +840,21 @@
       "tr": "Dağıtım",
       "ko": "배포",
       "ja": "デプロイ"
+    },
+    "Disk": {
+      "zh-Hans": "磁盘",
+      "hi": "डिस्क",
+      "es": "Disco",
+      "ar": "القرص",
+      "fr": "Disque",
+      "bn": "ডিস্ক",
+      "pt-BR": "Disco",
+      "ru": "Диск",
+      "id": "Disk",
+      "de": "Datenträger",
+      "tr": "Disk",
+      "ko": "디스크",
+      "ja": "ディスク"
     },
     "Display under the cursor": {
       "zh-Hans": "光标所在的显示器",
