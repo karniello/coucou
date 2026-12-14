@@ -1,5 +1,7 @@
 // Integration pollers — the Rust side of StripePoller / GithubPoller /
-// VercelPoller / N8nPoller / ResendPoller / NotionPoller / CalcomPoller.
+// VercelPoller / N8nPoller / ResendPoller / NotionPoller / CalcomPoller, plus
+// the fork's own Status do PC poller (pc_status.rs), which reads this machine
+// instead of a service.
 //
 // Same endpoints, same first-run delays and intervals as the Swift pollers. Each
 // one emits an `integration` event; the island owns the badge, the sound and the
@@ -73,6 +75,7 @@ pub fn start(app: AppHandle) {
     spawn(app.clone(), "integration_gitea", 7, 300, poll_gitea);
     spawn_github_loops(app.clone());
     spawn(app.clone(), "integration_calcom", 8, 300, crate::calcom::poll);
+    spawn(app.clone(), "integration_status", 3, 15, crate::pc_status::poll);
     spawn(app, "integration_notion", 9, 300, poll_notion);
 }
 
@@ -124,6 +127,7 @@ pub async fn poll_once(app: AppHandle, id: &str) {
         "integration_resend" => poll_resend(app).await,
         "integration_notion" => poll_notion(app).await,
         "integration_calcom" => crate::calcom::poll(app).await,
+        "integration_status" => crate::pc_status::poll(app).await,
         _ => {}
     }
 }

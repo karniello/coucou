@@ -778,6 +778,33 @@ on; other agents and Claude Desktop ask in their own window.
   sleeps, the transparent square around him (120 px) takes the first mouse
   move, which wakes him and gives the rest back to the desktop.
 
+## This fork
+
+[`karniello/coucou`](https://github.com/karniello/coucou) tracks
+`Louis-CFM/coucou` and adds its own pills on top of the Windows app:
+
+- **Treino Trinca** (`integration_trinca`, category *service*, `connect: none`):
+  a declared pill with nothing to configure, exactly like Spotify — registered
+  in `src/core/pills.ts`, given a switch in **Settings → Integrations**, and
+  asserted in `tests/pills.test.mjs`. It shows as a green (`#4ADE80`) mini-Mochi
+  in the compact island and as a chip in the overview; clicking it opens the
+  standard idle card ("Ready · no setup needed").
+- **Status do PC** (`integration_status`, category *service*, `connect: none`):
+  the CPU, RAM and disk of this machine, sampled every 15 s by
+  `src-tauri/src/pc_status.rs` — the Win32 API on Windows, `/proc` and
+  `statvfs` on Linux, so no new crate is compiled and no request leaves the
+  computer. The card draws the three figures as rows (`37%`,
+  `12.0 / 32.0 GB`, `400.0 / 1000.0 GB`). A sample carries no `event`: it never
+  badges the pill, never plays a sound and never reveals the island, because a
+  gauge is not news. Registered in `src/core/pills.ts`, given a switch in
+  **Settings → Integrations**, and asserted in `tests/pills.test.mjs` and
+  `tests/status.test.mjs`; its two labels (`CPU`, `Disk`) are translated in all
+  13 languages of `src/i18n/extra.json`.
+
+Everything else is upstream: no pill ID was renamed, no shipped view was
+restyled, and the catalog test, the colour test and the 14-language i18n test
+all pass (`npx tsc --noEmit`, `npm test`, `cargo test --workspace --locked`).
+
 ## Linux
 
 To check toolbar collapse even when WebKitGTK loses the pointer-leave event,

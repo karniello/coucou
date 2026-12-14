@@ -448,6 +448,31 @@ function n8nDetail(run: { workflow: string; detail: string | null; success: bool
   );
 }
 
+// ── Status do PC ──────────────────────────────────────────────────────────────
+
+/** Bytes, in the GB a narrow card can show with one decimal. */
+function gigs(bytes: unknown): string {
+  return (Number(bytes ?? 0) / 1024 ** 3).toFixed(1);
+}
+
+/** CPU, RAM and disk of this machine, sampled by src-tauri/src/pc_status.rs. */
+function statusCard(): HTMLElement {
+  const d = get("integration_status");
+  const cpu = Math.max(0, Math.min(100, Math.round(Number(d.cpu ?? 0))));
+  return h(
+    "div",
+    { class: "int-card" },
+    header("#22D3EE", "Status do PC", t("Usage")),
+    h(
+      "div",
+      { class: "int-stats" },
+      statRow(ICONS.chip, "#22D3EE", t("CPU"), `${cpu}%`),
+      statRow(ICONS.stack, "#818CF8", t("Memory"), `${gigs(d.memUsed)} / ${gigs(d.memTotal)} GB`),
+      statRow(ICONS.folder, "#F5A524", t("Disk"), `${gigs(d.diskUsed)} / ${gigs(d.diskTotal)} GB`),
+    ),
+  );
+}
+
 // ── Dispatch ──────────────────────────────────────────────────────────────────
 
 export interface IntegrationCardHooks {
@@ -479,6 +504,8 @@ export function hasIntegrationData(id: string): boolean {
       return arr(id, "pages").length > 0;
     case "integration_calcom":
       return info.loaded;
+    case "integration_status":
+      return get(id).cpu != null;
     default:
       return false;
   }
@@ -533,6 +560,8 @@ export function renderIntegrationCard(task: AgentTask, hooks: IntegrationCardHoo
       return notionCard();
     case "integration_calcom":
       return hooks.detailOpen ? calendarDetail(get(task.id), hooks.closeDetail, () => void Bridge.openUrl(OPEN_URLS[task.id])) : calcomCard(hooks.openDetail);
+    case "integration_status":
+      return statusCard();
     default:
       return idleCard(task, hooks.openSettings);
   }

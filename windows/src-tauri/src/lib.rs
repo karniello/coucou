@@ -31,6 +31,7 @@ mod net;
 mod notes;
 mod openai_compat;
 mod phone_link;
+mod pc_status;
 mod pipe;
 mod platform;
 #[cfg(target_os = "linux")]
