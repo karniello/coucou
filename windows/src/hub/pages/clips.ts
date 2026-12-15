@@ -84,7 +84,7 @@ export async function clipsPage(page: HTMLElement, ctx: HubContext) {
   const keptList = h("div", { class: "clips-kept" });
   const recentList = h("div", {});
   page.append(keptHead, keptList,
-    h("div", { class: "brain-label-row" }, label(t("Last copies")), h("span", { class: "hub-note", text: t("In memory only, gone when Coucou quits") })),
+    h("div", { class: "brain-label-row" }, label(t("Last copies")), h("span", { class: "hub-note", text: t("In memory only, gone when TrincaPanca quits") })),
     recentList);
 
   const searchField = h("input", { class: "hub-input", placeholder: t("Search your copies") }) as HTMLInputElement;

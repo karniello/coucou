@@ -98,7 +98,7 @@ export function phoneSection(on: boolean, makeToggle: Toggle, settings: Settings
     const pairing = settingRow(t("Phones connected: {count}", { count: status.clients }), t("The phone connects to {address}", { address }), show, undefined,
       h("div", { class: "phone-notes" },
         pairingBox,
-        h("div", { class: "hub-note", text: t("If Windows asks about the firewall, allow Coucou on private networks. The phone and this computer must be on the same Wi-Fi.") }),
+        h("div", { class: "hub-note", text: t("If Windows asks about the firewall, allow TrincaPanca on private networks. The phone and this computer must be on the same Wi-Fi.") }),
         h("div", { class: "hub-note", text: t("Your phone finds this computer again by itself when the network changes. It is announced on your local network only while this switch is on. Some hotspots and guest networks block this.") })));
     clients = pairing.querySelector(".title") as HTMLElement;
     detail.append(

@@ -187,7 +187,7 @@ export async function plansPage(page: HTMLElement, ctx: HubContext) {
   };
 
   body.append(notice, h("div", { class: "plan-cards" }, ...st.plans.map(planCard)),
-    h("div", { class: "hub-note plan-step", text: t("Payment on Stripe, in your browser: Coucou never sees your card. Cancel in one click.") }));
+    h("div", { class: "hub-note plan-step", text: t("Payment on Stripe, in your browser: TrincaPanca never sees your card. Cancel in one click.") }));
 
   // The comparison.
   type Cell = true | false | string;
@@ -213,10 +213,10 @@ export async function plansPage(page: HTMLElement, ctx: HubContext) {
 
   // The questions.
   const faq: [string, string][] = [
-    [t("What stays free?"), t("Everything on your PC: the notch, your agents, Flow, the Notetaker, Memory, and the Mochis while your PC is awake. Coucou is free and open source, for good.")],
-    [t("What does the Cloud add?"), t("Your Mochis keep working while your PC sleeps or is closed. What they did waits for you in Coucou when you come back.")],
+    [t("What stays free?"), t("Everything on your PC: the notch, your agents, Flow, the Notetaker, Memory, and the Mochis while your PC is awake. TrincaPanca is free and open source, for good.")],
+    [t("What does the Cloud add?"), t("Your Mochis keep working while your PC sleeps or is closed. What they did waits for you in TrincaPanca when you come back.")],
     [t("What are AI credits?"), t("They pay for the AI your Mochis use in the Cloud, so there's no key to set up. Each plan with AI included gives you an amount every month.")],
-    [t("How do I pay, and can I cancel?"), t("Payment goes through Stripe, in your browser: Coucou never sees your card. Cancel anytime from Manage; your plan runs until the end of the month you paid for.")],
+    [t("How do I pay, and can I cancel?"), t("Payment goes through Stripe, in your browser: TrincaPanca never sees your card. Cancel anytime from Manage; your plan runs until the end of the month you paid for.")],
     [t("Why are some plans « Soon »?"), t("The plans with AI included open once their costs are measured. Until then, the Cloud runs on your own Anthropic key.")],
     [t("What is a Mochi, and what runs in the Cloud?"), t("A Mochi is an agent that wakes up on its own (a time, a new PR, a failed CI, a site that falls), does its job and reports to you; nothing is posted without your click. In the Cloud go the Mochis that work on your repositories, on a schedule or on a site. Team leads, PR Triage, mail Mochis and your Telegram and WhatsApp chats run on your PC for now.")],
   ];

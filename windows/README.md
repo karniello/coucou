@@ -800,6 +800,34 @@ on; other agents and Claude Desktop ask in their own window.
   **Settings → Integrations**, and asserted in `tests/pills.test.mjs` and
   `tests/status.test.mjs`; its two labels (`CPU`, `Disk`) are translated in all
   13 languages of `src/i18n/extra.json`.
+- **Telegram** (`integration_telegram`, category *service*, key
+  `telegram-bot-token`): the Mac's "Mochis → Telegram" as a Windows pill. You
+  make a bot with @BotFather and paste its token in **Settings →
+  Integrations** (Credential Manager, never on disk);
+  `src-tauri/src/telegram.rs` then long-polls `getUpdates` — 25 s requests
+  inside the 30 s ticker, no port open — and answers only the chat that sends
+  `/start <code>` with the six digits the card shows, new at each launch.
+  Every other chat is ignored. The card lists the bot's name, the pairing code
+  until a chat says `/start`, that chat's last words after it, and a **Send**
+  button that proves the pairing with one message; a failed send is put on the
+  card and cleared by the next tick. Asserted in `tests/pills.test.mjs` and
+  `tests/telegram.test.mjs`; its two labels (`Pairing code`, `Not paired`) are
+  translated in all 13 languages.
+
+- **The name is TrincaPanca.** This fork ships as its own program: the NSIS
+  installer, "Programs and Features", the window titles, the tray (tooltip,
+  "Open TrincaPanca", "Update TrincaPanca to X…"), the sidebar brand and every
+  string that named the app now read `TrincaPanca` — 82 keys, translated in
+  all 14 languages of `src/i18n/extra.json`, done by
+  `scripts/rename-app.mjs`. What still says `Coucou` on purpose: the data
+  folders (`%APPDATA%\Coucou` and `%LOCALAPPDATA%\Coucou`, where the Claude
+  Code hooks, the log and the settings live — the hooks in
+  `~/.claude/settings.json` keep working untouched), the relay
+  (`coucou-hook.exe`), the bundle identifier `fr.louisraille.coucou` (the
+  Credential Manager items and the portal depend on it), the wake phrase
+  « OK Coucou » (its phonetic matcher in `src-tauri/src/voice/wake.rs` is
+  tuned to that sound), Coucou Cloud and Coucou for Android (upstream's
+  services), and the `coucou.*` storage keys.
 
 Everything else is upstream: no pill ID was renamed, no shipped view was
 restyled, and the catalog test, the colour test and the 14-language i18n test
@@ -808,7 +836,7 @@ all pass (`npx tsc --noEmit`, `npm test`, `cargo test --workspace --locked`).
 ## Linux
 
 To check toolbar collapse even when WebKitGTK loses the pointer-leave event,
-run `python3 scripts/test-linux-pill-hover.py target/release/coucou` from
+run `python3 scripts/test-linux-pill-hover.py target/release/trincapanca` from
 `windows/` after building. This native regression test uses a separate Xvfb
 display and temporary preferences; it requires Xvfb, xdotool, xwd, a C compiler
 and GTK3 development headers. It leaves captures under `target/pill-hover-test/`.

@@ -287,7 +287,7 @@ export async function startHub(root: HTMLElement, opts: HubOptions) {
   const logo = h("canvas", {});
   const plansLabel = h("span", { text: PLANS_PAGE.title() });
   const plansButton = h("button", { class: "hub-plans", onclick: () => void show("plans") }, icon("sparkles"), plansLabel);
-  side.append(h("div", { class: "hub-brand" }, logo, h("span", { text: "Coucou" }), h("div", { class: "spacer" }), plansButton));
+  side.append(h("div", { class: "hub-brand" }, logo, h("span", { text: "TrincaPanca" }), h("div", { class: "spacer" }), plansButton));
   liveMochi(logo as HTMLCanvasElement);
 
   // Settings search field
@@ -462,7 +462,7 @@ export async function startHub(root: HTMLElement, opts: HubOptions) {
 
   // The status line opens Flow's settings, as on the Mac.
   statusLine.addEventListener("click", () => void show("flowsettings"));
-  side.append(h("div", { class: "spacer" }), settingsButton, statusLine, h("div", { class: "hub-version", text: `Coucou ${opts.version}` }));
+  side.append(h("div", { class: "spacer" }), settingsButton, statusLine, h("div", { class: "hub-version", text: `TrincaPanca ${opts.version}` }));
 
   clear(root);
   root.append(side, h("main", { class: "hub-panel" }, scroll));

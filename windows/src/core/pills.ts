@@ -157,6 +157,11 @@ export const PILL_CATALOG: readonly PillDefinition[] = [
   // (src-tauri/src/pc_status.rs), nothing to configure.
   { id: "integration_status", name: "Status do PC", color: "#22D3EE", category: "service",
     subtitle: N_("Integration"), source: "n8n", support: "yes", connect: none },
+  // Telegram: your own bot from @BotFather, its token in the Credential
+  // Manager, paired with the one chat that sends /start (src-tauri/src/telegram.rs).
+  { id: "integration_telegram", name: "Telegram", color: "#229ED9", category: "service",
+    subtitle: N_("Integration"), source: "n8n", support: "yes",
+    connect: { kind: "key", key: "telegram-bot-token" } },
 ];
 
 /** The always-on pill unless the user picks another workspace tool. */

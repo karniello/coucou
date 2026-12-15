@@ -473,6 +473,45 @@ function statusCard(): HTMLElement {
   );
 }
 
+/** The fork's own Telegram pill: the bot's name, the pairing code until a chat
+ * says /start, that chat's last words once it does (src-tauri/src/telegram.rs). */
+function telegramCard(openSettings: () => void): HTMLElement {
+  const d = get("integration_telegram");
+  const paired = d.paired === true;
+  const rows = [
+    statRow(ICONS.bubble, "#229ED9", t("Name"), String(d.bot ?? "")),
+    paired
+      ? statRow(ICONS.check, "#229ED9", t("Connected"), String(d.owner ?? ""))
+      : statRow(ICONS.seal, "#229ED9", t("Pairing code"), String(d.code ?? "")),
+  ];
+  const messages = Array.isArray(d.messages) ? d.messages : [];
+  const last = messages[messages.length - 1];
+  if (last && typeof last.text === "string") {
+    rows.push(statRow(ICONS.bubbleRound, "#229ED9", t("Message"), `${String(last.from ?? "")}: ${last.text}`));
+  }
+  const actions = h("div", { class: "int-actions" });
+  if (paired) {
+    actions.append(
+      h("button", {
+        class: "link-btn",
+        style: "color:#229ED9d9",
+        text: t("Send"),
+        onclick: () => void Bridge.telegramSendTest(),
+      }),
+    );
+  }
+  actions.append(
+    h("button", { class: "link-btn", style: "color:#8e939c", text: t("Settings…"), onclick: openSettings }),
+  );
+  return h(
+    "div",
+    { class: "int-card" },
+    header("#229ED9", "Telegram", t("Usage")),
+    h("div", { class: "int-stats" }, ...rows),
+    actions,
+  );
+}
+
 // ── Dispatch ──────────────────────────────────────────────────────────────────
 
 export interface IntegrationCardHooks {
@@ -506,6 +545,8 @@ export function hasIntegrationData(id: string): boolean {
       return info.loaded;
     case "integration_status":
       return get(id).cpu != null;
+    case "integration_telegram":
+      return typeof get(id).bot === "string";
     default:
       return false;
   }
@@ -562,6 +603,8 @@ export function renderIntegrationCard(task: AgentTask, hooks: IntegrationCardHoo
       return hooks.detailOpen ? calendarDetail(get(task.id), hooks.closeDetail, () => void Bridge.openUrl(OPEN_URLS[task.id])) : calcomCard(hooks.openDetail);
     case "integration_status":
       return statusCard();
+    case "integration_telegram":
+      return telegramCard(hooks.openSettings);
     default:
       return idleCard(task, hooks.openSettings);
   }

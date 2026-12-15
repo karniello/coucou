@@ -97,7 +97,7 @@ pub fn is_shell(id: &str) -> bool {
     matches!(
         id,
         "explorer" | "applicationframehost" | "textinputhost" | "shellexperiencehost" | "searchhost"
-            | "startmenuexperiencehost" | "lockapp" | "coucou" | "gnome-shell" | "plasmashell" | "xfdesktop"
+            | "startmenuexperiencehost" | "lockapp" | "coucou" | "trincapanca" | "gnome-shell" | "plasmashell" | "xfdesktop"
     )
 }
 
@@ -318,7 +318,7 @@ fn begin(app: &AppHandle, flow: &Arc<Flow>) -> Option<Listening> {
             app,
             "download",
             "#3B9EFF",
-            t("Download the voice model first, in Coucou → Settings → Recognition."),
+            t("Download the voice model first, in TrincaPanca → Settings → Recognition."),
             Some((t("Open Settings"), "openSettings")),
             10,
         );
@@ -352,7 +352,7 @@ fn begin(app: &AppHandle, flow: &Arc<Flow>) -> Option<Listening> {
                 app,
                 "mic",
                 "#FF6B6B",
-                t("Coucou can't hear you: the microphone is not allowed or not available."),
+                t("TrincaPanca can't hear you: the microphone is not allowed or not available."),
                 None,
                 8,
             );
