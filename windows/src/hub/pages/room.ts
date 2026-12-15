@@ -150,7 +150,7 @@ export async function roomPage(page: HTMLElement, ctx: HubContext) {
   turn.setAttribute("aria-label", t("Show the room"));
   turn.title = t("Show the room");
   page.append(ctx.hero("room", t("Mochi's room"),
-    t("Mochi and your agents live here. Every object is live data from Coucou and your tools."),
+    t("Mochi and your agents live here. Every object is live data from TrincaPanca and your tools."),
     prefs.enabled ? [turn] : []));
 
   const toolsCard = card(label(t("Tools on the walls")));

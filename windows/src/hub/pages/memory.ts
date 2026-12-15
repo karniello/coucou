@@ -366,7 +366,7 @@ export async function memorySettingsPage(page: HTMLElement, ctx: HubContext) {
         redraw();
       }, "", true)));
     indexCard.append(divider(), row(t("Keep the memory and the Mochis up to date"),
-      t("While Coucou runs, it wakes brain every 15 minutes: new conversations go in, and the Mochis whose time has come run."),
+      t("While TrincaPanca runs, it wakes brain every 15 minutes: new conversations go in, and the Mochis whose time has come run."),
       toggle(st.wake, (on) => void Brain.setWake(on))));
   })();
 
@@ -402,7 +402,7 @@ export async function memorySettingsPage(page: HTMLElement, ctx: HubContext) {
 
   // The AIs it is plugged into.
   page.append(label(t("Plug your memory into your AIs")),
-    h("div", { class: "hub-note brain-under", text: t("Each AI gets the coucou-brain server and searches what you already did before answering. Coucou shows the change and backs the file up before writing it.") }));
+    h("div", { class: "hub-note brain-under", text: t("Each AI gets the coucou-brain server and searches what you already did before answering. TrincaPanca shows the change and backs the file up before writing it.") }));
   const aiCard = card(loading());
   page.append(aiCard);
   const diffPane = h("div", {});
@@ -526,7 +526,7 @@ async function showPlan(x: ConnectTarget, on: boolean, pane: HTMLElement, redraw
   // (`claude mcp add`). The file can already be right while the second step is still to do.
   const otherStep = p.same && x.kind === "claude-code" && x.connected !== on;
   const note = !p.same ? t("A dated backup will be created before writing.")
-    : otherStep ? (on ? t("settings.json is already right. Coucou adds the coucou-brain server to Claude Code with claude mcp add.") : t("settings.json is already right. Coucou removes the coucou-brain server from Claude Code with claude mcp remove."))
+    : otherStep ? (on ? t("settings.json is already right. TrincaPanca adds the coucou-brain server to Claude Code with claude mcp add.") : t("settings.json is already right. TrincaPanca removes the coucou-brain server from Claude Code with claude mcp remove."))
     : t("Nothing to change.");
   pane.append(card(
     h("div", { class: "brain-conv-title", text: t("Edit {0}", { 0: p.file }) }),

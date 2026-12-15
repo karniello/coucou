@@ -108,7 +108,7 @@ class UpdateController {
     }
   }
 
-  /** Tray → "Update Coucou to X…", Settings → Install X. */
+  /** Tray → "Update TrincaPanca to X…", Settings → Install X. */
   show() {
     this.offer("show");
   }

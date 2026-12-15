@@ -203,20 +203,24 @@ fn win_path(p: &str) -> String {
 }
 
 /// The installer that put `exe` where it is, from its folder alone: Tauri's
-/// NSIS installer (per user) uses %LOCALAPPDATA%\Coucou, its MSI (per machine)
-/// Program Files\Coucou. `has_uninstaller` is whether NSIS's uninstall.exe sits
-/// next to it, so a portable exe someone copied into that folder isn't taken
-/// for an installed one.
+/// NSIS installer (per user) uses %LOCALAPPDATA%\Coucou — %LOCALAPPDATA%\TrincaPanca
+/// since this fork took the name — its MSI (per machine) Program Files\Coucou.
+/// `has_uninstaller` is whether NSIS's uninstall.exe sits next to it, so a
+/// portable exe someone copied into that folder isn't taken for an installed one.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn install_kind(exe: &str, has_uninstaller: bool, local_app_data: Option<&str>, program_files: &[String]) -> InstallKind {
     let exe = win_path(exe);
     let Some((dir, _)) = exe.rsplit_once('\\') else { return InstallKind::Manual };
+    let installed = |parent: &str| {
+        let parent = win_path(parent);
+        dir == format!("{parent}\\coucou") || dir == format!("{parent}\\trincapanca")
+    };
     if let Some(local) = local_app_data.filter(|l| !l.trim().is_empty()) {
-        if dir == format!("{}\\coucou", win_path(local)) {
+        if installed(local) {
             return if has_uninstaller { InstallKind::Setup } else { InstallKind::Manual };
         }
     }
-    if program_files.iter().filter(|p| !p.trim().is_empty()).any(|p| dir == format!("{}\\coucou", win_path(p))) {
+    if program_files.iter().filter(|p| !p.trim().is_empty()).any(|p| installed(p)) {
         return InstallKind::Msi;
     }
     InstallKind::Manual
@@ -430,7 +434,7 @@ pub fn status() -> Status {
     }
 }
 
-/// Tells both windows, and the tray's "Update Coucou to X…".
+/// Tells both windows, and the tray's "Update TrincaPanca to X…".
 fn changed(app: &AppHandle) {
     let status = status();
     crate::tray::set_update(app, status.latest.as_ref().map(|l| l.version.as_str()));
@@ -928,6 +932,10 @@ mod tests {
         let kind = |exe: &str, uninst: bool| install_kind(exe, uninst, local, &pf);
         assert_eq!(kind(r"C:\Users\Ana\AppData\Local\Coucou\coucou.exe", true), InstallKind::Setup);
         assert_eq!(kind(r"c:\users\ana\appdata\local\COUCOU\Coucou.exe", true), InstallKind::Setup);
+        // This fork took the name: the same per-user NSIS layout, under TrincaPanca.
+        assert_eq!(kind(r"C:\Users\Ana\AppData\Local\TrincaPanca\TrincaPanca.exe", true), InstallKind::Setup);
+        assert_eq!(kind(r"c:\users\ana\appdata\local\TRINCAPANCA\TrincaPanca.exe", true), InstallKind::Setup);
+        assert_eq!(kind(r"C:\Users\Ana\AppData\Local\TrincaPanca\TrincaPanca.exe", false), InstallKind::Manual);
         // A portable exe copied there: no NSIS uninstaller next to it.
         assert_eq!(kind(r"C:\Users\Ana\AppData\Local\Coucou\coucou.exe", false), InstallKind::Manual);
         assert_eq!(kind(r"C:\Program Files\Coucou\coucou.exe", false), InstallKind::Msi);

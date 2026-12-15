@@ -113,10 +113,10 @@ export async function flowSettingsPage(page: HTMLElement, ctx: HubContext) {
   if (status.keys === "wayland") {
     keysCard.append(h("div", {
       class: "hub-warn",
-      text: t("On Wayland, the desktop holds the dictation key for Coucou: Ctrl+Alt+V, or the keys you picked when it asked. The first paste asks once to let Coucou type for you."),
+      text: t("On Wayland, the desktop holds the dictation key for TrincaPanca: Ctrl+Alt+V, or the keys you picked when it asked. The first paste asks once to let TrincaPanca type for you."),
     }));
   } else if (status.keys !== "ok") {
-    keysCard.append(h("div", { class: "hub-warn", text: t("Coucou can't watch the keyboard here: use the pill's microphone to dictate.") }));
+    keysCard.append(h("div", { class: "hub-warn", text: t("TrincaPanca can't watch the keyboard here: use the pill's microphone to dictate.") }));
   }
   page.append(anchor("flow.keys", keysCard));
 
@@ -124,13 +124,13 @@ export async function flowSettingsPage(page: HTMLElement, ctx: HubContext) {
   page.append(label(t("Microphone")));
   const mics: [string, string][] = [["", t("System default")], ...status.mics.map((m): [string, string] => [m.name, m.name])];
   if (prefs.mic && !mics.some(([id]) => id === prefs.mic)) mics.push([prefs.mic, prefs.mic]);
-  const micCard = card(row(t("Microphone"), t("The one Coucou listens to for dictation and calls."), select(mics, prefs.mic, (mic) => void ctx.setPrefs((p) => (p.mic = mic)))));
+  const micCard = card(row(t("Microphone"), t("The one TrincaPanca listens to for dictation and calls."), select(mics, prefs.mic, (mic) => void ctx.setPrefs((p) => (p.mic = mic)))));
   // Silence while you speak (flow/hush.rs): Windows mutes each app on its own.
   if (status.platform === "windows") {
     micCard.append(
       divider(),
       row(t("Mute the computer while you speak"),
-        t("Videos, music and calls go quiet while Coucou listens to you, then come back. Coucou's own sounds keep playing."),
+        t("Videos, music and calls go quiet while TrincaPanca listens to you, then come back. TrincaPanca's own sounds keep playing."),
         toggle(prefs.muteOthers, (on) => void ctx.setPrefs((p) => (p.muteOthers = on)))),
     );
   }
@@ -155,7 +155,7 @@ export async function flowSettingsPage(page: HTMLElement, ctx: HubContext) {
   // ── App ──
   page.append(label(t("App")));
   page.append(anchor("flow.app", card(
-    row(t("Open this window when you open Coucou"), t("Not when Coucou starts with the computer."), toggle(prefs.openAtLaunch, (on) => void ctx.setPrefs((p) => (p.openAtLaunch = on)))),
+    row(t("Open this window when you open TrincaPanca"), t("Not when TrincaPanca starts with the computer."), toggle(prefs.openAtLaunch, (on) => void ctx.setPrefs((p) => (p.openAtLaunch = on)))),
   )));
 
   // ── Privacy ──

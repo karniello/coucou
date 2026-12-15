@@ -66,7 +66,7 @@ export function percent(fraction: number): number {
   return Math.round(Math.max(0, Math.min(1, fraction)) * 100);
 }
 
-/** The line under "Coucou X is out": the first "What's new" bullet, then "You have Y". */
+/** The line under "TrincaPanca X is out": the first "What's new" bullet, then "You have Y". */
 export function headerLine(headline: string | null | undefined, youHave: string): string {
   const h = headline?.trim();
   return h ? `${h}  ·  ${youHave}` : youHave;

@@ -27,6 +27,8 @@ pub const KNOWN_KEYS: &[&str] = &[
     "resend-api-key",
     "notion-api-key",
     "calcom-api-key",
+    // Your own bot from @BotFather, paired with one chat (telegram.rs).
+    "telegram-bot-token",
     // « OK Coucou »'s answers in an ElevenLabs voice.
     "elevenlabs-api-key",
 ];

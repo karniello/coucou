@@ -8,7 +8,15 @@ import org.junit.Test
 
 /** Pill IDs are contract values: this fails if the catalog drifts from windows/src/core/pills.ts. */
 class PillsTest {
-    private val desktopOnlyPillIds = setOf("integration_music", "integration_yandex_music")
+    private val desktopOnlyPillIds = setOf(
+        "integration_music",
+        "integration_yandex_music",
+        // This fork's own pills: none of the three has an Android port
+        // (Status do PC reads this machine, the other two are desktop cards).
+        "integration_trinca",
+        "integration_status",
+        "integration_telegram",
+    )
 
     private data class Ref(val id: String, val name: String, val color: String, val category: String)
 

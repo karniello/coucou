@@ -64,7 +64,7 @@ function setupCard(st: BrainStatus, need: Exclude<BrainNeed, null>, again: () =>
       body.querySelector(".brain-title")!.textContent = t("Memory needs Node.js");
       body.querySelector(".brain-detail")!.textContent = st.node
         ? t("brain runs on Node.js {0} or later; this PC has {1}.", { 0: NODE_MAJOR, 1: st.node })
-        : t("brain, the engine of Memory and the Mochis, runs on Node.js. Coucou installs it with winget, or opens its download page.");
+        : t("brain, the engine of Memory and the Mochis, runs on Node.js. TrincaPanca installs it with winget, or opens its download page.");
       actions.append(
         button(t("Install Node.js"), () => void Brain.getNode(), "primary"),
         button(t("Check again"), again),
@@ -72,7 +72,7 @@ function setupCard(st: BrainStatus, need: Exclude<BrainNeed, null>, again: () =>
     } else if (need === "brain") {
       body.querySelector(".brain-title")!.textContent = t("Set up the memory");
       body.querySelector(".brain-detail")!.textContent =
-        t("Coucou installs brain (free and open source) with npm, then reads your conversations with Claude Code, Codex, Gemini and the others. Everything stays on this PC.");
+        t("TrincaPanca installs brain (free and open source) with npm, then reads your conversations with Claude Code, Codex, Gemini and the others. Everything stays on this PC.");
       actions.append(button(t("Install brain"), async () => {
         busy(t("Installing brain… (a minute or two)"));
         try {
@@ -86,7 +86,7 @@ function setupCard(st: BrainStatus, need: Exclude<BrainNeed, null>, again: () =>
     } else {
       body.querySelector(".brain-title")!.textContent = t("Set up the memory");
       body.querySelector(".brain-detail")!.textContent =
-        t("brain is installed. It reads your conversations with Claude Code, Codex, Gemini and the others once; then Coucou keeps it up to date.");
+        t("brain is installed. It reads your conversations with Claude Code, Codex, Gemini and the others once; then TrincaPanca keeps it up to date.");
       actions.append(button(t("Build my memory"), () => void firstIndex(), "primary"));
     }
   };
