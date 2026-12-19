@@ -1,3 +1,7 @@
+// TrincaPanca (fork do Coucou) — testes da pill Telegram.
+// Autor: Ápio Carniello e Silva
+// Empresa: Marion
+// Projeto original: Coucou, de Louis Raillé (Louis-CFM/coucou) — licença MIT.
 // The fork's own Telegram pill: the bot's name and this launch's pairing code
 // until a chat says /start <code>, then that chat's last words. A chat is news,
 // so an update may carry an event (badge and sound) — unlike the Status do PC

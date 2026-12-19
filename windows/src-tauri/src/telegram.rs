@@ -1,3 +1,7 @@
+// TrincaPanca (fork do Coucou) — Telegram: pill do seu próprio bot do @BotFather.
+// Autor: Ápio Carniello e Silva
+// Empresa: Marion
+// Projeto original: Coucou, de Louis Raillé (Louis-CFM/coucou) — licença MIT.
 // The Mac's "Mochis → Telegram" as this fork's own pill: you paste the token
 // of a bot you made with @BotFather (it lives in the Credential Manager, never
 // on disk), Coucou long-polls getUpdates — one connection, no port open on this

@@ -48,6 +48,7 @@ test("the catalog holds the Mac's pills with the Claude Code label for Windows a
     ["integration_mail", "Mail", "#2F8CFF", "service", "Integration"],
     ["integration_whatsapp", "WhatsApp", "#25D366", "service", "Integration"],
     ["integration_yandex_music", "Yandex Music", "#FFEE00", "service", "Integration"],
+    // TrincaPanca (fork) — Ápio Carniello e Silva (Marion): pills deste fork.
     ["integration_trinca", "Treino Trinca", "#4ADE80", "service", "Integration"],
     ["integration_status", "Status do PC", "#22D3EE", "service", "Integration"],
     ["integration_telegram", "Telegram", "#229ED9", "service", "Integration"],

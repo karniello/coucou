@@ -906,6 +906,8 @@ const INTEGRATIONS: IntegrationDef[] = [
   { id: "integration_spotify", name: "Spotify", color: "#1DB954", fields: [] },
   // Nothing to enter: Yandex Music is read from the OS (src-tauri/src/yandex_music.rs).
   { id: "integration_yandex_music", name: N_("Yandex Music"), color: "#FFEE00", fields: [] },
+  // TrincaPanca (fork) — Ápio Carniello e Silva (Marion): entradas deste
+  // fork (Treino Trinca, Status do PC, Telegram).
   // Treino Trinca: the fork's own pill, nothing to enter.
   { id: "integration_trinca", name: "Treino Trinca", color: "#4ADE80", fields: [] },
   // Nothing to enter: the CPU, RAM and disk are read from this machine

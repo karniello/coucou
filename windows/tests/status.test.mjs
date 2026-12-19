@@ -1,3 +1,7 @@
+// TrincaPanca (fork do Coucou) — testes da pill Status do PC.
+// Autor: Ápio Carniello e Silva
+// Empresa: Marion
+// Projeto original: Coucou, de Louis Raillé (Louis-CFM/coucou) — licença MIT.
 // The fork's own Status do PC pill: idle until the first sample, then the
 // machine's CPU, RAM and disk — a local gauge, so a sample never reveals the
 // island, never sets a badge and never makes a sound.

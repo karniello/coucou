@@ -31,6 +31,7 @@ mod net;
 mod notes;
 mod openai_compat;
 mod phone_link;
+// TrincaPanca (fork) — Ápio Carniello e Silva (Marion): módulo da pill Status do PC.
 mod pc_status;
 mod pipe;
 mod platform;
@@ -44,6 +45,7 @@ mod shortcuts;
 mod sounds;
 mod speech;
 mod spotify;
+// TrincaPanca (fork) — Ápio Carniello e Silva (Marion): módulo da pill Telegram.
 mod telegram;
 mod tray;
 mod update;

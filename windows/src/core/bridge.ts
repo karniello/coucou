@@ -444,6 +444,7 @@ export const Bridge = {
   githubRefresh: (section: "pulse" | "activity") => call<void>("github_refresh", { section }),
   /** Opens the configured n8n instance in the browser. */
   openN8n: () => call<void>("open_n8n"),
+  // TrincaPanca (fork) — Ápio Carniello e Silva (Marion).
   /** One message to the Telegram chat paired with the Mochis (telegram.rs). */
   telegramSendTest: () => call<void>("telegram_send_test"),
 

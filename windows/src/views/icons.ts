@@ -89,6 +89,7 @@ export const ICONS = {
   folder: "M3 6.6a2 2 0 0 1 2-2h4.3l2 2.2H19a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.6z",
   // chevron.down (stroked)
   chevronDown: "M5.5 9 12 15.5 18.5 9",
+  // TrincaPanca (fork) — Ápio Carniello e Silva (Marion): ícone da pill Status do PC.
   // cpu chip: a square body with a pin on each side
   chip: "M6 6h12v12H6zM2 9h4v2H2zM18 9h4v2h-4zM2 13h4v2H2zM18 13h4v2h-4zM9 2h2v4H9zM13 2h2v4h-2zM9 18h2v4H9zM13 18h2v4h-2z",
 } as const;

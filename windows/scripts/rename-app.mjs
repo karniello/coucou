@@ -1,3 +1,7 @@
+// TrincaPanca (fork do Coucou) — renomeia o app de "Coucou" para "TrincaPanca".
+// Autor: Ápio Carniello e Silva
+// Empresa: Marion
+// Projeto original: Coucou, de Louis Raillé (Louis-CFM/coucou) — licença MIT.
 // Renomeia o app de "Coucou" para "TrincaPanca" nas strings de UI e no código.
 //
 // Regras:

@@ -614,6 +614,19 @@ Coucou for Android and the phone link by [Rhytam Biswas (@Rhytam23)](https://git
 Thanks to everyone who sent a pull request — see [contributors](https://github.com/Louis-CFM/coucou/graphs/contributors).
 Inspired by the notch-companion concepts shared by design studios — this project is independent and not affiliated with any of them.
 
+## Sobre este fork (TrincaPanca)
+
+Este repositório ([`karniello/coucou`](https://github.com/karniello/coucou)) é um
+fork do **Coucou** original de **Louis Raillé**
+([Louis-CFM/coucou](https://github.com/Louis-CFM/coucou)), sob a licença MIT —
+o código, o personagem Mochi e os demais assets são dele (ver
+[LICENSE](LICENSE) e [LICENSE-ASSETS.md](LICENSE-ASSETS.md)).
+
+**Autor do fork: Ápio Carniello e Silva — empresa Marion.** São dele, neste
+fork, as pills **Treino Trinca**, **Status do PC** e **Telegram** do app
+Windows/Linux e o nome **TrincaPanca** (detalhes em
+[windows/README.md](windows/README.md#this-fork)).
+
 ## License
 
 - **Code:** [MIT](LICENSE) — use it, fork it, learn from it, just keep the copyright notice. The Android app and the phone link are © Rhytam Biswas, also under MIT ([android/LICENSE](android/LICENSE)).

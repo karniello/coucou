@@ -1,3 +1,7 @@
+// TrincaPanca (fork do Coucou) — Status do PC: CPU, RAM e disco da máquina local.
+// Autor: Ápio Carniello e Silva
+// Empresa: Marion
+// Projeto original: Coucou, de Louis Raillé (Louis-CFM/coucou) — licença MIT.
 // CPU, RAM and disk for the fork's own "Status do PC" pill. Everything is read
 // straight from the OS — GetSystemTimes / GlobalMemoryStatusEx /
 // GetDiskFreeSpaceExW on Windows, /proc and statvfs on Linux — so no new crate

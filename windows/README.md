@@ -782,6 +782,11 @@ on; other agents and Claude Desktop ask in their own window.
 
 [`karniello/coucou`](https://github.com/karniello/coucou) tracks
 `Louis-CFM/coucou` and adds its own pills on top of the Windows app:
+Fork mantido por **Ápio Carniello e Silva** (empresa **Marion**). O Coucou
+original é de **Louis Raillé**
+([Louis-CFM/coucou](https://github.com/Louis-CFM/coucou), licença MIT); as
+pills e o nome TrincaPanca descritos abaixo são autoria deste fork.
+
 
 - **Treino Trinca** (`integration_trinca`, category *service*, `connect: none`):
   a declared pill with nothing to configure, exactly like Spotify — registered

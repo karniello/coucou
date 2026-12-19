@@ -3,6 +3,8 @@
 // the fork's own Status do PC poller (pc_status.rs), which reads this machine
 // instead of a service, and its Telegram pill (telegram.rs), a long poll on
 // your own bot's getUpdates.
+// TrincaPanca (fork): os pollers Status do PC (pc_status.rs) e Telegram
+// (telegram.rs) são de Ápio Carniello e Silva (Marion).
 //
 // Same endpoints, same first-run delays and intervals as the Swift pollers. Each
 // one emits an `integration` event; the island owns the badge, the sound and the

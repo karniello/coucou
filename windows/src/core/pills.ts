@@ -150,6 +150,8 @@ export const PILL_CATALOG: readonly PillDefinition[] = [
   // (src-tauri/src/yandex_music.rs); it has no official Linux client.
   { id: "integration_yandex_music", name: "Yandex Music", color: "#FFEE00", category: "service",
     subtitle: N_("Integration"), source: "n8n", support: "windows", connect: none },
+  // TrincaPanca (fork) — Ápio Carniello e Silva (Marion): as três pills
+  // abaixo (Treino Trinca, Status do PC, Telegram) são deste fork.
   // Treino Trinca: the fork's own pill, nothing to configure (like Spotify).
   { id: "integration_trinca", name: "Treino Trinca", color: "#4ADE80", category: "service",
     subtitle: N_("Integration"), source: "n8n", support: "yes", connect: none },

@@ -71,6 +71,7 @@ windows = { version = "0.61", features = [
   "Media_Control",
   "Storage_Streams",
   "Win32_Foundation",
+# TrincaPanca (fork) — Ápio Carniello e Silva (Marion).
   # The Status do PC pill: the system drive's free space.
   "Win32_Storage_FileSystem",
   # The Spotify pill's volume: Spotify's session in the Windows mixer.

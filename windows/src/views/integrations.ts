@@ -448,6 +448,7 @@ function n8nDetail(run: { workflow: string; detail: string | null; success: bool
   );
 }
 
+// TrincaPanca (fork) — Ápio Carniello e Silva (Marion): cartões Status do PC e Telegram deste fork.
 // ── Status do PC ──────────────────────────────────────────────────────────────
 
 /** Bytes, in the GB a narrow card can show with one decimal. */
@@ -473,6 +474,7 @@ function statusCard(): HTMLElement {
   );
 }
 
+// TrincaPanca (fork) — Ápio Carniello e Silva (Marion).
 /** The fork's own Telegram pill: the bot's name, the pairing code until a chat
  * says /start, that chat's last words once it does (src-tauri/src/telegram.rs). */
 function telegramCard(openSettings: () => void): HTMLElement {

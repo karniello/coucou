@@ -8,6 +8,7 @@ import org.junit.Test
 
 /** Pill IDs are contract values: this fails if the catalog drifts from windows/src/core/pills.ts. */
 class PillsTest {
+    // TrincaPanca (fork) — Ápio Carniello e Silva (Marion): as pills deste fork são desktop-only.
     private val desktopOnlyPillIds = setOf(
         "integration_music",
         "integration_yandex_music",
