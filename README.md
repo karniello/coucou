@@ -627,6 +627,9 @@ fork, as pills **Treino Trinca**, **Status do PC** e **Telegram** do app
 Windows/Linux e o nome **TrincaPanca** (detalhes em
 [windows/README.md](windows/README.md#this-fork)).
 
+🌐 **Site do TrincaPanca (com downloads para Windows, Linux e Android):**
+[karniello.github.io/coucou](https://karniello.github.io/coucou/)
+
 ## License
 
 - **Code:** [MIT](LICENSE) — use it, fork it, learn from it, just keep the copyright notice. The Android app and the phone link are © Rhytam Biswas, also under MIT ([android/LICENSE](android/LICENSE)).
