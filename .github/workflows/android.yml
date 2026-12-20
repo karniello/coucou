@@ -1,5 +1,6 @@
 name: android
 on:
+  workflow_dispatch:
   pull_request:
     paths: ['android/**', 'docs/ANDROID_LINK.md', '.github/workflows/android.yml']
   push:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions: { contents: write }
     defaults: { run: { working-directory: android } }
     steps:
       - uses: actions/checkout@v7
@@ -20,6 +22,10 @@ jobs:
         run: node scripts/gen-strings.mjs --check
       - name: Tests, debug build, lint
         run: bash scripts/gradle-ci.sh test assembleDebug lint --console=plain
+      - uses: actions/upload-artifact@v7
+        with:
+          name: trinca-android-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
       - name: No ads, billing or analytics (condition of the author's permission)
         run: "! grep -rEi 'admob|play-services-ads|billingclient|firebase-analytics|crashlytics|com.google.android.gms' app/build.gradle.kts"
       - uses: actions/upload-artifact@v7
@@ -27,3 +33,9 @@ jobs:
         with:
           name: android-test-reports
           path: android/app/build/reports
+      - name: Publicar APK de teste na release android-v0.6.0
+        if: github.event_name == 'workflow_dispatch'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/TrincaPanca-Android-0.6.0-debug.apk"
+          gh release create android-v0.6.0 "$RUNNER_TEMP/TrincaPanca-Android-0.6.0-debug.apk" --target "$GITHUB_SHA" --title "TrincaPanca para Android 0.6.0 (teste)" --notes "APK de teste do TrincaPanca para Android." --latest=false || gh release upload android-v0.6.0 "$RUNNER_TEMP/TrincaPanca-Android-0.6.0-debug.apk" --clobber
