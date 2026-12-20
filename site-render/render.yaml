@@ -1,0 +1,32 @@
+# render.yaml — Deploy do site do TrincaPanca no Render com banco no Neon.
+#
+# Mesmo padrão do Sistema de Provas: serviço web gratuito no Render e
+# Postgres gratuito do Neon (sem data de expiração; o Postgres gratuito
+# do Render expira). A DATABASE_URL é preenchida no painel do Render
+# (sync: false), nunca no Git.
+#
+# Região: virginia (us-east) — é a região do Render mais próxima do
+# Neon em São Paulo (aws-sa-east-1), o que reduz a latência das
+# consultas do contador e da lista de avisos. O Sistema de Provas usa
+# Oregon; aqui a escolha foi a proximidade do banco.
+#
+# Documentação do formato: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: trincapanca-site
+    env: node
+    plan: free
+    region: virginia
+    rootDir: site-render
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # String de conexão do Neon (projeto trincapanca-site, com
+      # sslmode=require), definida no painel do Render — nunca no Git.
+      # sync: false = o Render não gerencia o valor.
+      - key: DATABASE_URL
+        sync: false
